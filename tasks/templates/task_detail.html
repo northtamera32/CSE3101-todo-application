@@ -1,0 +1,52 @@
+
+{% extends 'tasks/base.html' %}
+
+{% block content %}
+
+<h2>Task Details</h2>
+
+<div style="
+    background-color: #f9faff;
+    border: 1px solid #e0e5f2;
+    border-radius: 10px;
+    padding: 20px;
+">
+
+    <h3>{{ task.title }}</h3>
+
+    <p>{{ task.description }}</p>
+
+    <hr>
+
+    <p>
+        <strong>Status:</strong>
+
+        {% if task.completed %}
+            <span style="color: green;">Completed</span>
+        {% else %}
+            <span style="color: #d97706;">Pending</span>
+        {% endif %}
+    </p>
+
+    <p>
+        <strong>Date Created:</strong>
+        {{ task.created_at }}
+    </p>
+
+</div>
+
+<br>
+
+<a href="{% url 'task_edit' task.pk %}">
+    <button type="button">Edit Task</button>
+</a>
+
+<a href="{% url 'task_delete' task.pk %}">
+    <button type="button">Delete Task</button>
+</a>
+
+<br><br>
+
+<a href="{% url 'task_list' %}">Back to Todo List</a>
+
+{% endblock %}

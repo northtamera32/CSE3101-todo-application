@@ -1,0 +1,62 @@
+
+{% extends 'tasks/base.html' %}
+
+{% block content %}
+
+<h2>My Todo List</h2>
+
+<p>Manage your daily tasks below.</p>
+
+<a href="{% url 'task_create' %}">
+    <button type="button">+ Add New Task</button>
+</a>
+
+{% for task in tasks %}
+
+<div style="
+    background-color: #f9faff;
+    border: 1px solid #e0e5f2;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 20px;
+">
+
+    <h3>{{ task.title }}</h3>
+
+    <p>{{ task.description }}</p>
+
+    {% if task.completed %}
+        <p style="color: green; font-weight: bold;">
+            Completed
+        </p>
+    {% else %}
+        <p style="color: #d97706; font-weight: bold;">
+            Pending
+        </p>
+    {% endif %}
+
+    <form method="POST" action="{% url 'task_toggle_complete' task.pk %}">
+        {% csrf_token %}
+
+        {% if task.completed %}
+            <button type="submit">Mark as Pending</button>
+        {% else %}
+            <button type="submit">Mark as Completed</button>
+        {% endif %}
+    </form>
+
+    <a href="{% url 'task_detail' task.pk %}">View</a>
+
+    <a href="{% url 'task_edit' task.pk %}">Edit</a>
+
+    <a href="{% url 'task_delete' task.pk %}">Delete</a>
+
+</div>
+
+{% empty %}
+
+<p>Your task list is empty. Add your first task!</p>
+
+{% endfor %}
+
+{% endblock %}
